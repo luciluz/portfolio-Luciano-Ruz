@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const enlaces = [
+  { texto: 'GitHub', url: 'https://github.com/luciluz' },
+  { texto: 'LinkedIn', url: 'https://www.linkedin.com/in/luciruzveloso/' },
+  { texto: 'luciruzveloso@gmail.com', url: 'mailto:luciruzveloso@gmail.com' },
+  { texto: 'CV en PDF', url: `${base}CV-Luciano-Ruz.pdf` },
+];
+const entradas = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
+const proyectos = await Promise.all(entradas.map(async (p) => ({ ...p, Content: (await render(p)).Content })));
+---
+<Base
+  titulo="Luciano Ruz Veloso | AI Engineer"
+  descripcion="Construyo aplicaciones con LLMs (RAG, agentes y evals) y las bases de datos que las sostienen. Me interesan roles de AI Engineer o Data Engineer."
+>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="presentacion">
+    <h1>Luciano Ruz Veloso</h1>
+    <p class="entrada">Construyo aplicaciones con LLMs (RAG, agentes y evals) y las bases de datos que las sostienen.</p>
+    <p class="entrada">Terminé la cursada de Ciencias de Datos en la UBA y me falta la tesis. Me interesan roles de AI Engineer o Data Engineer.</p>
+    <p class="lugar">Buenos Aires | Santiago</p>
+    <ul class="enlaces">{enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul>
+  </header>
+
+  <main id="contenido">
+    <nav class="indice" aria-label="Proyectos">
+      <ul>
+        {proyectos.map((p) => <li><a href={`#${p.id}`}>{p.data.titulo}</a><span>{p.data.resumen}</span></li>)}
+      </ul>
+      <p class="clave">Las frases subrayadas en amarillo llevan una nota con su fuente.</p>
+    </nav>
+
+    {proyectos.map(({ id, data, Content }) => (
+      <article id={id} class="proyecto" aria-labelledby={`${id}-titulo`}>
+        <header>
+          <h2 id={`${id}-titulo`}>{data.titulo}</h2>
+          <p class="ficha">{data.contexto}{data.tecnologias && <><br />{data.tecnologias}</>}</p>
+          <ul class="enlaces">{data.enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul>
+        </header>
+        <Content />
+      </article>
+    ))}
+
+    <section class="formacion" aria-labelledby="formacion">
+      <h2 id="formacion">Educación, premios y habilidades</h2>
+      <h3>Educación</h3>
+      <ul class="lista">
+        <li><strong>Licenciatura en Ciencias de Datos</strong>, UBA. Desde 2022, cursada terminada y tesis pendiente. Promedio: 9,0/10.</li>
+        <li><strong>Bachiller Universitario en Ciencias de Datos</strong>, UBA. 2022 a 2024. Promedio: 8,88/10.</li>
+      </ul>
+      <h3>Docencia</h3>
+      <ul class="lista">
+        <li><strong>Ayudante de Segunda, Técnicas de Diseño de Algoritmos</strong>, UBA. Agosto de 2024 a febrero de 2026. Clases prácticas de algoritmos, estructuras de datos y complejidad; revisión de código y evaluación.</li>
+      </ul>
+      <h3>Premios</h3>
+      <ul class="lista">
+        <li><strong>1er puesto, Competencia de Aprendizaje Profundo 2025.</strong> Red neuronal en PyTorch para predicción de texto.</li>
+        <li><strong>1er puesto, TDD Championship Smalltalk 2025.</strong> Diseño orientado a objetos y Test-Driven Development.</li>
+      </ul>
+      <h3>Habilidades</h3>
+      <dl class="habilidades">
+        <div><dt>IA y LLMs</dt><dd>RAG, agentes, tool use, evals, embeddings, prompting estructurado, NLP.</dd></div>
+        <div><dt>Ingeniería de datos</dt><dd>SQL (modelado, normalización, optimización), PostgreSQL, pgvector, MySQL, migraciones.</dd></div>
+        <div><dt>Ciencia de datos</dt><dd>PyTorch, TensorFlow/Keras, Scikit-learn, Pandas, NumPy, estadística.</dd></div>
+        <div><dt>Desarrollo</dt><dd>Python (FastAPI, Django), APIs REST, TypeScript, React, Git, Docker, Linux, Claude Code.</dd></div>
+        <div><dt>Idiomas</dt><dd>Inglés avanzado.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <h2>Contacto</h2>
+    <p class="entrada">Para contactarme, escríbeme a <a href="mailto:luciruzveloso@gmail.com">luciruzveloso@gmail.com</a>.</p>
+    <ul class="enlaces">{enlaces.filter((e) => !e.url.startsWith('mailto')).map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul>
+  </footer>
+</Base>

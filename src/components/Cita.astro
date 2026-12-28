@@ -1,0 +1,7 @@
+---
+// Frase respaldada por una fuente. Va al final del párrafo: en pantallas anchas
+// la nota sale al margen; en el celular queda debajo. Se numera sola (CSS).
+interface Props { fuente: string; url: string; nota?: string }
+const { fuente, url, nota } = Astro.props;
+---
+<span class="cita"><span class="cita-frase"><slot /></span><a class="nota" href={url}><span class="oculto">Fuente: </span><span class="nota-fuente">{fuente}</span>{nota && <span class="nota-texto">{nota}</span>}</a></span>

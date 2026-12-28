@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import vendedor from '../assets/copiloto/rol-vendedor.png';
+import supervisor from '../assets/copiloto/rol-supervisor.png';
+const comunes = { widths: [452, 678, 904], sizes: '(min-width: 72rem) 500px, (min-width: 44rem) 46vw, 92vw', format: 'webp', quality: 82 } as const;
+---
+<figure class="roles">
+  <h3>La misma pregunta, con dos roles</h3>
+  <p class="roles-pregunta">«¿Cuál es el límite de crédito para un cliente con scoring B?»</p>
+  <div class="roles-par">
+    <div>
+      <p class="roles-pie"><strong>Vendedor.</strong> Busca, no encuentra nada que su rol pueda ver y lo dice.</p>
+      <Image src={vendedor} {...comunes} alt="Chat con el rol Vendedor. El agente busca varias veces y responde: «No encontré esto en la documentación disponible». Sugiere consultar a Créditos y Cobranzas o a Administración de Ventas." />
+    </div>
+    <div>
+      <p class="roles-pie"><strong>Supervisor.</strong> Recibe el monto y el plazo, con citas al documento.</p>
+      <Image src={supervisor} {...comunes} alt="Chat con el rol Supervisor comercial. Con una sola búsqueda, el agente responde que el límite es de $3.500.000, con un plazo de 21 días, y numera las citas al documento." />
+    </div>
+  </div>
+  <figcaption>Capturas de la aplicación. La empresa y sus documentos son ficticios.</figcaption>
+</figure>
