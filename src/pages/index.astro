@@ -1,13 +1,14 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const enlaces = [
-  { texto: 'GitHub', url: 'https://github.com/luciluz' },
-  { texto: 'LinkedIn', url: 'https://www.linkedin.com/in/luciruzveloso/' },
-  { texto: 'luciruzveloso@gmail.com', url: 'mailto:luciruzveloso@gmail.com' },
-  { texto: 'CV en PDF', url: `${base}CV-Luciano-Ruz.pdf` },
+  { texto: 'GitHub', url: 'https://github.com/luciluz', icono: 'github' as const },
+  { texto: 'LinkedIn', url: 'https://www.linkedin.com/in/luciruzveloso/', icono: 'linkedin' as const },
+  { texto: 'luciruzveloso@gmail.com', url: 'mailto:luciruzveloso@gmail.com', icono: 'mail' as const },
+  { texto: 'CV en PDF', url: `${base}CV-Luciano-Ruz.pdf`, icono: 'cv' as const },
 ];
 const entradas = (await getCollection('proyectos')).sort((a, b) => a.data.orden - b.data.orden);
 const proyectos = await Promise.all(entradas.map(async (p) => ({ ...p, Content: (await render(p)).Content })));
@@ -22,7 +23,7 @@ const proyectos = await Promise.all(entradas.map(async (p) => ({ ...p, Content: 
     <p class="entrada">Construyo aplicaciones con LLMs (RAG, agentes y evals) y las bases de datos que las sostienen.</p>
     <p class="entrada">Terminé la cursada de Ciencias de Datos en la UBA y me falta la tesis. Me interesan roles de AI Engineer o Data Engineer.</p>
     <p class="lugar">Buenos Aires | Santiago</p>
-    <ul class="enlaces">{enlaces.map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul>
+    <ul class="enlaces">{enlaces.map((e) => <li><a href={e.url}><Icono nombre={e.icono} />{e.texto}</a></li>)}</ul>
   </header>
 
   <main id="contenido">
@@ -74,6 +75,6 @@ const proyectos = await Promise.all(entradas.map(async (p) => ({ ...p, Content: 
   <footer id="contacto">
     <h2>Contacto</h2>
     <p class="entrada">Para contactarme, escríbeme a <a href="mailto:luciruzveloso@gmail.com">luciruzveloso@gmail.com</a>.</p>
-    <ul class="enlaces">{enlaces.filter((e) => !e.url.startsWith('mailto')).map((e) => <li><a href={e.url}>{e.texto}</a></li>)}</ul>
+    <ul class="enlaces">{enlaces.filter((e) => !e.url.startsWith('mailto')).map((e) => <li><a href={e.url}><Icono nombre={e.icono} />{e.texto}</a></li>)}</ul>
   </footer>
 </Base>

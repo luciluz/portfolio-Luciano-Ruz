@@ -54,7 +54,8 @@ img { display: block; width: 100%; height: auto; }
 .entrada { font-size: 1.3rem; line-height: 1.45; margin-bottom: .6rem; }
 .lugar { font: 600 1rem/1.5 var(--sans); margin: 1.5rem 0 .5rem; }
 .enlaces { list-style: none; display: flex; flex-wrap: wrap; gap: .1rem 1.5rem; font: 500 1rem/1.5 var(--sans); }
-.enlaces a { display: inline-block; padding: .3rem 0; }
+.enlaces a { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem 0; }
+.enlaces .icono { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 
 .indice { border-top: 2px solid var(--tinta); }
 .indice ul { list-style: none; }
